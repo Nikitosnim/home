@@ -1,53 +1,48 @@
 #include <stdio.h>
-#include <math.h>
+
+long long perrin_recursive(int n) {
+    if (n == 0) return 3;
+    if (n == 1) return 0;
+    if (n == 2) return 2;
+    return perrin_recursive(n - 2) + perrin_recursive(n - 3);
+}
+
+long long perrin_iterative(int n) {
+    if (n == 0) return 3;
+    if (n == 1) return 0;
+    if (n == 2) return 2;
+
+    long long p0 = 3, p1 = 0, p2 = 2, current = 0;
+    for (int i = 3; i <= n; i++) {
+        current = p0 + p1;
+        p0 = p1;
+        p1 = p2;
+        p2 = current;
+    }
+    return p2;
+}
 
 int main(void) {
-    int choice;
-    double x;
+    int n;
+    char extra;
 
     while (1) {
-        printf("\n=== КАЛЬКУЛЯТОР СТЕПЕНЕЙ ===\n");
-        printf("1. Квадрат числа\n");
-        printf("2. Куб числа\n");
-        printf("3g. Корень квадратный\n");
-        printf("4. Корень кубический\n");
-        printf("5. Выход\n");
-        printf("Выберите пункт меню: ");
-
-        scanf("%d", &choice);
-
-        if (choice == 5) {
-            printf("Выход из программы.\n");
-            break; // Завершение цикла while
+        printf("Введите неотрицательное целое число: ");
+        
+        if (scanf("%d%c", &n, &extra) != 2 || extra != '\n') {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            continue;
         }
-
-        if (choice < 1 || choice > 5) {
-            printf("Ошибка: некорректный пункт меню! Попробуйте еще раз.\n");
-            continue; // Пропуск оставшегося тела цикла и переход к следующей итерации
+        if (n < 0) {
+            printf("номер элемента не может быть отрицательным\n");
+            continue;
         }
-
-        printf("Введите число: ");
-        scanf("%lf", &x);
-
-        switch (choice) {
-            case 1:
-                printf("Квадрат числа: %.2f\n", x * x);
-                break;
-            case 2:
-                printf("Куб числа: %.2f\n", x * x * x);
-                break;
-            case 3:
-                if (x < 0) {
-                    printf("Ошибка: нельзя извлечь квадратный корень из отрицательного числа.\n");
-                } else {
-                    printf("Квадратный корень: %.2f\n", sqrt(x));
-                }
-                break;
-            case 4:
-                printf("Кубический корень: %.2f\n", cbrt(x));
-                break;
-        }
->>>>>>> e165840 (pw6)
+        break;
     }
+
+    printf("Итеративный результат P(%d) = %lld\n", n, perrin_iterative(n));
+    printf("Рекурсивный результат P(%d) = %lld\n", n, perrin_recursive(n));
+
     return 0;
 }
